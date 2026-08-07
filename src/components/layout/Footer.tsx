@@ -1,5 +1,6 @@
-import { Link, NavLink } from 'react-router-dom'
+import Link from 'next/link'
 import { footerLinks, siteConfig } from '@/content/site'
+import { imageSrc } from '@/lib/image'
 import logo from '@/assets/logo.png'
 
 /** Site footer with navigation columns */
@@ -10,9 +11,13 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           {/* Brand column */}
           <div className="md:col-span-2">
-            <NavLink to="/" className="text-xl font-semibold text-navy w-fit">
-              <img src={logo} className='w-28 rounded-lg -ml-4' alt={siteConfig.name} />
-            </NavLink>
+            <Link href="/" className="w-fit text-xl font-semibold text-navy">
+              <img
+                src={imageSrc(logo)}
+                className="-ml-4 w-28 rounded-lg"
+                alt={siteConfig.name}
+              />
+            </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
               {siteConfig.footerBlurb}
             </p>
@@ -59,7 +64,7 @@ export function Footer() {
               {footerLinks.services.map((link) => (
                 <li key={link.label}>
                   <Link
-                    to={link.path}
+                    href={link.path}
                     className="text-sm text-muted transition-colors hover:text-navy"
                   >
                     {link.label}
@@ -76,7 +81,7 @@ export function Footer() {
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
                   <Link
-                    to={link.path}
+                    href={link.path}
                     className="text-sm text-muted transition-colors hover:text-navy"
                   >
                     {link.label}
@@ -88,9 +93,11 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-sm text-muted md:flex-row">
-          <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          </p>
           <div className="flex items-center gap-4 text-xs">
-            <Link to="/privacy-policy" className="transition-colors hover:text-navy">
+            <Link href="/privacy-policy" className="transition-colors hover:text-navy">
               Privacy Policy
             </Link>
             <span aria-hidden="true">·</span>

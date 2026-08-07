@@ -1,5 +1,7 @@
+import { imageSrc, type ImageSrc } from '@/lib/image'
+
 interface PageBannerProps {
-  image: string
+  image: ImageSrc
   eyebrow: string
   headline: string
   subheadline: string
@@ -10,7 +12,7 @@ export function PageBanner({ image, eyebrow, headline, subheadline }: PageBanner
   return (
     <section className="relative flex min-h-[360px] items-center overflow-hidden pt-24 md:min-h-[420px] md:pt-28">
       <img
-        src={image}
+        src={imageSrc(image)}
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
         aria-hidden="true"

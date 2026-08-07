@@ -1,0 +1,111 @@
+import Link from 'next/link'
+import { FadeIn } from '@/components/animation/FadeIn'
+import { Card } from '@/components/ui/Card'
+import { SectionContainer } from '@/components/ui/SectionContainer'
+import { CTASection } from '@/components/ui/CTASection'
+import { CaseStudyBadges } from '@/components/case-studies/CaseStudyBadges'
+import type { CaseStudyDetail as CaseStudyDetailType } from '@/types/content'
+import { defaultCTA } from '@/content/site'
+
+interface CaseStudyDetailProps {
+  study: CaseStudyDetailType
+}
+
+/** Individual case study - Problem → Process → Solution → Result */
+export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
+  return (
+    <>
+      {/* Header */}
+      <SectionContainer noAnimation className="pt-28! pb-8! md:pt-32!">
+        <Link
+          href="/case-studies"
+          className="inline-flex items-center text-sm text-muted transition-colors hover:text-navy"
+        >
+          ← Back to Case Studies
+        </Link>
+        <div className="mt-6">
+          <CaseStudyBadges tags={study.tags} highlight={study.highlight} />
+        </div>
+        <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+          {study.title}
+        </h1>
+        <p className="mt-4 text-muted">
+          {study.industry} · {study.client}
+        </p>
+      </SectionContainer>
+
+      {/* Key metrics */}
+      <SectionContainer variant="alt" className="py-12!">
+        <div className="grid gap-6 sm:grid-cols-3">
+          {study.metrics.map((metric, index) => (
+            <FadeIn key={metric.label} delay={index * 0.1}>
+              <div className="rounded-2xl border border-border/70 bg-[linear-gradient(180deg,#ffffff_0%,#fdfbf7_100%)] p-6 text-center shadow-soft">
+                <p className="font-heading text-3xl font-semibold text-gradient-warm md:text-4xl">
+                  {metric.value}
+                </p>
+                <p className="mt-2 text-sm text-muted">{metric.label}</p>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </SectionContainer>
+
+      {/* Problem */}
+      <SectionContainer>
+        <FadeIn>
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-warm">Problem</h2>
+            <p className="mt-4 text-lg leading-relaxed text-charcoal">{study.problem}</p>
+          </div>
+        </FadeIn>
+      </SectionContainer>
+
+      {/* Process */}
+      <SectionContainer variant="alt">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-warm">Process</h2>
+          <ol className="mt-8 space-y-6">
+            {study.process.map((step, index) => (
+              <FadeIn key={step} delay={index * 0.08}>
+                <li className="flex gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#2d3f56_0%,#1e2a3b_100%)] text-sm font-medium text-cream shadow-[0_1px_0_rgba(255,255,255,0.15)_inset,0_6px_14px_-6px_rgba(30,42,59,0.5)]">
+                    {index + 1}
+                  </span>
+                  <p className="pt-1 leading-relaxed text-charcoal">{step}</p>
+                </li>
+              </FadeIn>
+            ))}
+          </ol>
+        </div>
+      </SectionContainer>
+
+      {/* Solution */}
+      <SectionContainer>
+        <FadeIn>
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-warm">Solution</h2>
+            <p className="mt-4 text-lg leading-relaxed text-charcoal">{study.solution}</p>
+          </div>
+        </FadeIn>
+      </SectionContainer>
+
+      {/* Results */}
+      <SectionContainer variant="alt">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-warm">Results</h2>
+          <div className="mt-8 grid gap-4">
+            {study.results.map((result, index) => (
+              <FadeIn key={result} delay={index * 0.08}>
+                <Card hover={false} className="p-5!">
+                  <p className="leading-relaxed text-charcoal">{result}</p>
+                </Card>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </SectionContainer>
+
+      <CTASection content={defaultCTA} />
+    </>
+  )
+}

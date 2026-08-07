@@ -1,3 +1,5 @@
+'use client'
+
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
 
@@ -10,14 +12,8 @@ const transition = {
   ease: [0.25, 0.1, 0.25, 1] as const,
 }
 
-const isServer = typeof window === 'undefined'
-
 /** Subtle crossfade between route changes */
 export function PageTransition({ children }: PageTransitionProps) {
-  if (isServer) {
-    return <div>{children}</div>
-  }
-
   return (
     <motion.div
       initial={{ opacity: 0 }}

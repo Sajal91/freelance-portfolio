@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost'
@@ -67,7 +67,7 @@ export function Button({
   if ('to' in props && props.to) {
     const { to, onClick } = props as ButtonAsLink
     return (
-      <Link to={to} onClick={onClick} className={classes}>
+      <Link href={to} onClick={onClick} className={classes}>
         {children}
       </Link>
     )

@@ -1,3 +1,5 @@
+import type { ImageSrc } from '@/lib/image'
+
 export interface NavLink {
   label: string
   path: string
@@ -73,7 +75,7 @@ export type BlogBlock =
   | { type: 'list'; items: string[] }
   | { type: 'callout'; title?: string; text: string }
   | { type: 'signs'; items: BlogSign[] }
-  | { type: 'image'; src: string; alt: string; caption?: string }
+  | { type: 'image'; src: ImageSrc; alt: string; caption?: string }
 
 export interface BlogPostPreview {
   slug: string
@@ -92,6 +94,6 @@ export interface BlogPost extends BlogPostPreview {
   /** Short standfirst shown under the title on the article page */
   standfirst: string
   /** Optional cover image shown in the article header */
-  cover?: { src: string; alt: string }
+  cover?: { src: ImageSrc; alt: string }
   body: BlogBlock[]
 }
